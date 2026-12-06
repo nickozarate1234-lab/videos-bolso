@@ -46,7 +46,7 @@ export const LeafShadow: React.FC<{
   const drift = Math.sin(frame / 55) * 10;
   return (
     <AbsoluteFill style={{ opacity, mixBlendMode: "multiply", pointerEvents: "none" }}>
-      <svg width="100%" height="100%" viewBox="0 0 1080 1920" style={{ overflow: "visible" }}>
+      <svg width="100%" height="100%" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice" style={{ overflow: "visible" }}>
         <defs>
           <filter id={`leafblur-${seed}`} x="-20%" y="-20%" width="140%" height="140%">
             <feGaussianBlur stdDeviation={blur} />
@@ -97,8 +97,10 @@ export const Backdrop: React.FC<{
   light?: string;
   leaves?: boolean;
   leafOpacity?: number;
+  leafSeed?: number;
+  leafRotate?: number;
   children?: React.ReactNode;
-}> = ({ base = C.cream, light = "#FFF8EC", leaves = true, leafOpacity = 0.15, children }) => (
+}> = ({ base = C.cream, light = "#FFF8EC", leaves = true, leafOpacity = 0.15, leafSeed = 7, leafRotate = -32, children }) => (
   <AbsoluteFill style={{ backgroundColor: base, overflow: "hidden" }}>
     {/* viñeta suave */}
     <AbsoluteFill
@@ -113,7 +115,7 @@ export const Backdrop: React.FC<{
         mixBlendMode: "soft-light",
       }}
     />
-    {leaves && <LeafShadow opacity={leafOpacity} />}
+    {leaves && <LeafShadow opacity={leafOpacity} seed={leafSeed} rotate={leafRotate} />}
     {children}
     <Grain />
   </AbsoluteFill>

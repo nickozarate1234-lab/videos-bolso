@@ -1,13 +1,24 @@
 import React from "react";
 import { Easing, interpolate, useCurrentFrame } from "remotion";
-import { C, SANS, SERIF } from "../theme";
 
-const ease = Easing.bezier(0.22, 1, 0.36, 1);
+import { C, LINING, SANS, SERIF } from "../theme";
+
+export const ease = Easing.bezier(0.22, 1, 0.36, 1);
+
+/** En imágenes fijas (carrusel) todas las animaciones se muestran completas. */
+export const StaticMode = React.createContext(false);
+
+/** Progreso 0→1 de una animación que empieza en `delay` y dura `dur` fotogramas. */
+export const useProgress = (delay = 0, dur = 18) => {
+  const f = useCurrentFrame();
+  const isStatic = React.useContext(StaticMode);
+  if (isStatic) return 1;
+  return interpolate(f - delay, [0, dur], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });
+};
 
 /** Aparición suave: fundido + subida leve + desenfoque que se aclara. */
 export const useReveal = (delay = 0, dur = 18, rise = 28) => {
-  const f = useCurrentFrame();
-  const p = interpolate(f - delay, [0, dur], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });
+  const p = useProgress(delay, dur);
   return {
     p,
     style: {
@@ -43,6 +54,7 @@ export const SerifWords: React.FC<{
         textAlign: align,
         lineHeight,
         letterSpacing: "-0.01em",
+        ...LINING,
         ...style,
       }}
     >
@@ -101,8 +113,7 @@ export const Divider: React.FC<{ delay?: number; width?: number; color?: string;
   color = C.gold,
   style,
 }) => {
-  const f = useCurrentFrame();
-  const p = interpolate(f - delay, [0, 24], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease });
+  const p = useProgress(delay, 24);
   const half = (width / 2 - 16) * p;
   return (
     <div style={{ position: "relative", width, height: 12, margin: "0 auto", ...style }}>

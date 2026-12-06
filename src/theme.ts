@@ -1,3 +1,4 @@
+import type React from "react";
 import "@fontsource/cormorant-garamond/300.css";
 import "@fontsource/cormorant-garamond/400.css";
 import "@fontsource/cormorant-garamond/500.css";
@@ -20,6 +21,9 @@ export const C = {
 };
 
 export const SERIF = "'Cormorant Garamond', 'Times New Roman', serif";
+/** Números de altura uniforme (Cormorant usa números "antiguos" por defecto). */
+export const LINING: React.CSSProperties = { fontVariantNumeric: "lining-nums", fontFeatureSettings: "'lnum' 1" };
+
 export const SANS = "'Jost', 'Helvetica Neue', Arial, sans-serif";
 
 export type BagId = "azul-lila" | "rosa" | "amarillo-dorado" | "amarillo";
@@ -39,7 +43,8 @@ export const BAGS: Record<
 export const SALE = {
   price: "S/ 60",
   brand: "", // vacío mientras no haya marca
-  cta: "Pídelo por WhatsApp",
-  contact: "", // p. ej. "+51 999 999 999" o "@usuario"
+  priceNote: "c/u",
+  cta: "Pide el tuyo por DM",
+  contact: "", // opcional: "@usuario" si se quiere mostrar
   place: "Hecho a mano · Lima",
 };
