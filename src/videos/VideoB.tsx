@@ -207,7 +207,7 @@ const Closing: React.FC = () => {
   return (
     <Backdrop leafOpacity={0.13} leafSeed={41} leafRotate={-38}>
       <div style={{ position: "absolute", top: 140, width: "100%", textAlign: "center" }}>
-        <SerifWords text={"Todos a"} size={92} delay={6} weight={300} />
+        <SerifWords text={"Cada uno a"} size={92} delay={6} weight={300} />
         <div style={{ fontFamily: SERIF, fontSize: 200, fontWeight: 500, color: C.espresso, lineHeight: 1, marginTop: 6, ...LINING, ...price.style }}>
           {SALE.price}
         </div>

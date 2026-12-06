@@ -43,7 +43,7 @@ export const BAGS: Record<
 export const SALE = {
   price: "S/ 60",
   brand: "", // vacío mientras no haya marca
-  priceNote: "c/u",
+  priceNote: "cada uno",
   cta: "Pide el tuyo por DM",
   contact: "", // opcional: "@usuario" si se quiere mostrar
   place: "Hecho a mano · Lima",
