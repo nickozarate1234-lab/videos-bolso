@@ -1,5 +1,12 @@
 # Propuesta de 3 conceptos de video
 
+> **Elegidos: A y B** (2026-12-06). Cambios acordados:
+> - La llamada a la acción es **"Pide el tuyo por DM"**, no WhatsApp.
+> - El precio es **S/ 60 cada bolso**.
+> - En el video B, los dos amarillos (son bolsos distintos) comparten una escena: "Luminosa. · Dos amarillos · oro o vainilla".
+>
+> Código: `src/videos/VideoA.tsx` y `src/videos/VideoB.tsx`. Carrusel: `src/carousel/CarouselA.tsx`.
+
 Todos los conceptos: vertical 1080×1920, 30 fps, sin voz en off (por eso no llevan subtítulos), estilo elegante y minimalista según [`estilo.md`](estilo.md). Los bolsos se muestran **recortados** sobre fondos de estudio limpios. Los recortes se hacen con `scripts/prepare_assets.py`.
 
 Fotogramas de muestra de cada concepto (son una vista previa del estilo, no el video final):

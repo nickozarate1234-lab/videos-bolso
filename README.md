@@ -8,6 +8,8 @@ Videos de marketing con motion graphics (Remotion) y láminas de carrusel para b
 - `public/assets/` — fotos y recortes listos para Remotion (generados, **no están en git**).
 - `output/` — videos MP4 y vistas previas PNG.
 - `docs/` — inventario, estilo, conceptos y guiones.
+
+Renderizar todo (videos, vistas previas y carrusel): `./scripts/render.sh`
 - `scripts/` — descarga y preparación del material.
 
 ## Continuar en una sesión nueva
