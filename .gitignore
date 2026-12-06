@@ -1,0 +1,8 @@
+# Material descargado de Drive (se recupera con scripts/fetch_assets.sh)
+assets/
+public/assets/
+node_modules/
+.remotion/
+out/
+*.log
+.DS_Store
