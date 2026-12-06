@@ -118,7 +118,7 @@ export const VideoA: React.FC = () => {
       })}
 
       {/* ELIGE EL TUYO + CIERRE */}
-      <Sequence from={T.group} layout="none">
+      <Sequence from={T.group - 6} layout="none">
         <Group />
       </Sequence>
     </Backdrop>
@@ -181,18 +181,18 @@ const GroupBag: React.FC<{ id: BagId; cx: number; baseY: number; width: number; 
 /** "Elige el tuyo." con los 4 bolsos, luego precio y llamada a la acción. */
 const Group: React.FC = () => {
   const f = useCurrentFrame();
-  const close = T.close - T.group;
+  const close = T.close - T.group + 6;
   const lift = lerp(f, close, close + 26, 0, -70); // el grupo sube un poco para dar aire al precio
   return (
     <AbsoluteFill>
       <div style={{ position: "absolute", inset: 0, transform: `translateY(${lift}px)` }}>
         <div style={{ position: "absolute", top: 290, width: "100%" }}>
-          <SerifWords text={"Elige el tuyo."} size={150} weight={300} delay={6} stagger={7} />
+          <SerifWords text={"Elige el tuyo."} size={150} weight={300} delay={0} stagger={6} />
         </div>
-        <GroupBag id="azul-lila" cx={330} baseY={880} width={390} delay={10} />
-        <GroupBag id="amarillo-dorado" cx={760} baseY={880} width={430} delay={16} />
-        <GroupBag id="amarillo" cx={320} baseY={1220} width={520} delay={22} />
-        <GroupBag id="rosa" cx={765} baseY={1220} width={460} delay={28} />
+        <GroupBag id="azul-lila" cx={330} baseY={880} width={390} delay={2} />
+        <GroupBag id="amarillo-dorado" cx={760} baseY={880} width={430} delay={7} />
+        <GroupBag id="amarillo" cx={320} baseY={1220} width={520} delay={12} />
+        <GroupBag id="rosa" cx={765} baseY={1220} width={460} delay={17} />
       </div>
       <div style={{ position: "absolute", top: 1230, width: "100%", textAlign: "center" }}>
         <Divider delay={close} width={360} />
